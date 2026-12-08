@@ -58,3 +58,6 @@ You can also open `index.html` directly in a modern browser, but a local server 
 - Exchange rates are reference data and should not be treated as a bank's real-time transaction quote.
 - API availability and the latest available year depend on the API providers.
 - This project is an educational tracker, not financial advice.
+
+- ## lice vercel app link
+- https://debt-1tracker.vercel.app/#analytics

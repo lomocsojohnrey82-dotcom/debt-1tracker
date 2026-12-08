@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Debt Tracker - personal debt management and public financial data dashboard.">
+  <title>Debt Tracker | Financial Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">₱</span><span>debt<span class="brand-light">tracker</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#my-debts"><span>▤</span> My debts</a>
+      <a class="nav-item" href="#analytics"><span>▥</span> Analytics</a>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <div class="tip-icon">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Track every payment and keep moving toward your goals.</p>
+        </div>
+        <div class="profile"><div class="avatar">DT</div><div><strong>My finances</strong><small>Personal workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">PERSONAL FINANCE</p><h1>Good day! <span class="wave">✦</span></h1><p class="subheading">Here’s an overview of your debt and financial activity.</p></div>
+        <button class="primary-btn" id="openDebtModal">＋ Add new debt</button>
+      </header>
+
+      <section id="overview">
+        <div class="section-heading"><div><h2>Financial overview</h2><p>Your personal debt snapshot</p></div><span class="updated-pill"><i></i> Saved on this device</span></div>
+        <div class="stats-grid">
+          <article class="stat-card featured"><div class="stat-top"><span>Total outstanding debt</span><span class="stat-icon">₱</span></div><strong id="totalDebt">₱0.00</strong><small>Remaining amount to pay</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total amount paid</span><span class="stat-icon green">↗</span></div><strong id="totalPaid">₱0.00</strong><small>Payments you have recorded</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active debts</span><span class="stat-icon purple">▤</span></div><strong id="activeDebts">0</strong><small>Debt records not yet settled</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Next due date</span><span class="stat-icon orange">◷</span></div><strong class="date-stat" id="nextDue">—</strong><small>Upcoming payment deadline</small></article>
+        </div>
+      </section>
+
+      <section class="content-grid" id="my-debts">
+        <article class="panel debt-panel">
+          <div class="panel-heading"><div><h2>My debts</h2><p>Manage your current balances</p></div><button class="text-btn" id="viewAllBtn">View all</button></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>CREDITOR</th><th>ORIGINAL</th><th>REMAINING</th><th>DUE DATE</th><th>STATUS</th><th></th></tr></thead><tbody id="debtTableBody"></tbody></table>
+          </div>
+          <div class="empty-state" id="emptyDebts"><div class="empty-icon">＋</div><strong>No debt records yet</strong><p>Add your first debt to start tracking your payments.</p><button class="outline-btn" id="emptyAddBtn">Add your first debt</button></div>
+        </article>
+        <article class="panel progress-panel">
+          <div class="panel-heading"><div><h2>Repayment progress</h2><p>How far you’ve come</p></div><span class="round-icon">◎</span></div>
+          <div class="progress-wrap"><div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><small>paid off</small></div></div></div>
+          <div class="progress-legend"><div><span class="legend-dot paid"></span><span>Amount paid</span><strong id="progressPaid">₱0</strong></div><div><span class="legend-dot remaining"></span><span>Remaining</span><strong id="progressRemaining">₱0</strong></div></div>
+          <p class="progress-note">Every payment brings you closer to being debt-free.</p>
+        </article>
+      </section>
+
+      <section id="analytics" class="analytics-section">
+        <div class="section-heading"><div><h2>Financial analytics</h2><p>Public financial indicators from two free APIs</p></div><button class="outline-btn" id="refreshApis">↻ Refresh data</button></div>
+        <div class="charts-grid">
+          <article class="panel chart-panel wide-chart"><div class="panel-heading"><div><h3>Philippine total external debt</h3><p>Historical debt stocks · current US dollars</p></div><span class="api-tag">WORLD BANK</span></div><div class="chart-area"><canvas id="externalDebtChart"></canvas></div><p class="chart-footnote">Source: World Bank indicator DT.DOD.DECT.CD. Latest available annual data may vary.</p></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Public external debt</h3><p>Public and publicly guaranteed · US dollars</p></div><span class="api-tag">WORLD BANK</span></div><div class="chart-area"><canvas id="publicDebtChart"></canvas></div><p class="chart-footnote">Source: World Bank indicator DT.DOD.DPPG.CD.</p></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>USD to PHP exchange rate</h3><p>Historical rate · PHP per 1 USD</p></div><span class="api-tag blue">FRANKFURTER</span></div><div class="chart-area"><canvas id="exchangeChart"></canvas></div><p class="chart-footnote">Source: Frankfurter API. Exchange rates are reference data, not a live bank quote.</p></article>
+        </div>
+        <div class="api-status" id="apiStatus" role="status">Public API data will load when the dashboard opens.</div>
+      </section>
+
+      <footer><span>Debt Tracker</span><span>Personal records stay in this browser · Public data from World Bank and Frankfurter</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="debtModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">DEBT RECORD</p><h2 id="modalTitle">Add a new debt</h2><p>Enter the details of the amount you owe.</p></div><button class="close-btn" id="closeDebtModal" aria-label="Close">×</button></div>
+      <form id="debtForm">
+        <label>Creditor / debt name<input id="creditor" type="text" placeholder="e.g. Student loan, Friend, Bank" required maxlength="60"></label>
+        <div class="form-row"><label>Original amount (₱)<input id="amount" type="number" min="0.01" step="0.01" placeholder="10000" required></label><label>Already paid (₱)<input id="paid" type="number" min="0" step="0.01" value="0"></label></div>
+        <label>Due date<input id="dueDate" type="date"></label>
+        <label>Notes <span class="optional">(optional)</span><textarea id="notes" rows="3" placeholder="Add a short note..."></textarea></label>
+        <p class="form-error" id="formError"></p>
+        <div class="modal-actions"><button type="button" class="outline-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save debt</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
